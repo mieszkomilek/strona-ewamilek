@@ -385,10 +385,10 @@
     {
       "id": "shop-nature-20261205-001",
       "description": "29 prac w grupie Natura oraz filtry Portrety i Natura w Sklepie PL/EN",
-      "source_commit": null,
-      "version": null,
-      "workflow_url": null,
-      "deployment_status": "prepared",
+      "source_commit": "32cdec71b6d089db74b38434cb48ee7e5205f2a6",
+      "version": "1.74",
+      "workflow_url": "https://github.com/mieszkomilek/strona-ewamilek/actions/runs/47560038188",
+      "deployment_status": "success",
       "usage": [
         {
           "model": "GPT-6 (dokładny identyfikator niedostępny)",
@@ -402,7 +402,19 @@
           "usage_source": null,
           "pricing_source": null
         }
-      ]
+      ],
+      "version_commit": "85d3b4f41be0a9cf83cd457da873c33c2d288667",
+      "tag": "site-v1.74",
+      "verification": {
+        "date": "2026-12-05",
+        "pages_build": "success",
+        "pages_deploy": "success",
+        "production_version": "1.74",
+        "shop_count_pl": 42,
+        "shop_count_en": 42,
+        "portrait_count": 13,
+        "nature_count": 29
+      }
     }
   ],
   "planned_work": [
