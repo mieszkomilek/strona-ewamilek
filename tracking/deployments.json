@@ -381,6 +381,28 @@
         "image_id_252_title_pl": "Panienka",
         "image_id_252_title_en": "Young Lady"
       }
+    },
+    {
+      "id": "shop-nature-20261205-001",
+      "description": "29 prac w grupie Natura oraz filtry Portrety i Natura w Sklepie PL/EN",
+      "source_commit": null,
+      "version": null,
+      "workflow_url": null,
+      "deployment_status": "prepared",
+      "usage": [
+        {
+          "model": "GPT-6 (dokładny identyfikator niedostępny)",
+          "model_source": "Instrukcja środowiska bieżącej sesji",
+          "scope": "Import oryginalnych zdjęć, metadane, filtry PL/EN, testy i publikacja",
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "actual_usd": null,
+          "estimated_api_usd": null,
+          "usage_source": null,
+          "pricing_source": null
+        }
+      ]
     }
   ],
   "planned_work": [

@@ -236,6 +236,8 @@ Przy rozpoczęciu nowej sesji:
 
 ## 14. Ostatnie ustalenia
 
+- Sklep ma filtry „Wszystkie”, „Portrety” (13 prac) i „Natura” (29 prac, `image_id_253`–`image_id_281`). Karty i dane SEO generujemy z `data/sklep-akwarele.json`. Grupa Natura jest dostępna w Sklepie. Dotychczasowe prace zachowują kategorię „Sklep” w Twórczości. Katalog przechowuje metadane prac i SHA-256 oryginałów.
+
 - Od wdrożenia rejestru kosztów obowiązuje tracking modeli, tokenów i USD dla zmian w main. Każda zmiana otrzymuje Deployment-ID i wpis w tracking/deployments.json. Zasady pomiaru i raportowania: DEPLOYMENT_COSTS.md; obowiązki agentów: AGENTS.md. Nieznane wartości mają null; budżety i ekwiwalent API pozostają oddzielone od rzeczywistego użycia i rachunku. Statystyki: python3 scripts/deployment_costs.py.
 - Zaakceptowano budżet roboczy 65 000 tokenów dla kolorowanek i 91 zdjęć. Przed wdrożeniem zdjęć przedstawiamy tabelę nazw i rozmieszczenia. Budżet nie jest pomiarem zużycia.
 - Sklep zawiera 13 oryginalnych akwareli z 2026-10-20. Polski plik źródłowy danych to `data/sklep-akwarele.json`, a stałe identyfikatory prac to `image_id_240`–`image_id_252`. Reprezentantem kolekcji jest „Mapa przeżyć” (`image_id_240`). Ceny są prezentowane wyłącznie na podstronie `sklep.html`; w kategorii „Sklep” na stronie Twórczość pozostają tytuły, technika i rozmiar bez cen. `image_id_251` ma tytuł „Dzieciątko”, a `image_id_252` — „Panienka”; obie prace mają status „Niedostępny”. Kolekcję opublikowano w wersji 1.71, a korektę tytułu `image_id_252` opublikowano i zweryfikowano w wersji 1.73 (2026-10-22), tag `site-v1.73`; szczegóły w `tracking/deployments.json`.

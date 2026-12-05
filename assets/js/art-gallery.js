@@ -4,10 +4,13 @@
   gallery.dataset.viewerReady = 'true';
   const items = [...gallery.querySelectorAll('.art-gallery-item')];
   if (!items.length) return;
+  const section = gallery.closest('[data-gallery-section]');
+  const featured = section?.querySelector('[data-gallery-feature]');
+  const cards = items.map(item => item.closest('[data-gallery-card]') || item);
   const controls = document.createElement('div');
   controls.className = 'art-gallery-filters';
   controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', 'Filtruj galerię');
+  controls.setAttribute('aria-label', section?.dataset.filterLabel || 'Filtruj galerię');
   const categories = ['all', ...new Set(items.map(item => item.dataset.category).filter(Boolean))];
   categories.forEach(category => {
     const button = document.createElement('button');
@@ -24,17 +27,22 @@
   const countLabel = n => `${n} ${n === 1 ? 'zdjęcie' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'zdjęcia' : 'zdjęć'}`;
   counter.textContent = countLabel(items.length);
   controls.append(counter);
-  if (gallery.dataset.filters !== 'false') gallery.before(controls);
+  if (gallery.dataset.filters !== 'false') {
+    if (section) section.prepend(controls);
+    else gallery.before(controls);
+  }
   const filters = [...controls.querySelectorAll('[data-gallery-filter]')];
   const status = controls.querySelector('.art-gallery-status');
   filters.forEach((button) => button.addEventListener('click', () => {
     const filter = button.dataset.galleryFilter;
     let visible = 0;
-    items.forEach((item) => {
+    items.forEach((item, index) => {
       const showItem = filter === 'all' || item.dataset.category === filter;
+      cards[index].hidden = !showItem;
       item.hidden = !showItem;
       if (showItem) visible += 1;
     });
+    if (featured) featured.hidden = filter !== 'all' && featured.dataset.galleryFeature !== filter;
     filters.forEach((candidate) => {
       const active = candidate === button;
       candidate.classList.toggle('active', active);

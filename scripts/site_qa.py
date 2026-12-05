@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,re,sys,hashlib
+from collections import Counter
 from urllib.parse import urlsplit
 
 R=Path(__file__).resolve().parents[1]
@@ -84,7 +85,8 @@ if gallery.exists():
         if list((R/'assets/photos/ewa-milek').glob(f'{excluded:03}-*')):
             E.append(f'W repo znajduje się pominięte zdjęcie {excluded}')
     shop=json.loads((R/'data/sklep-akwarele.json').read_text(encoding='utf-8'))
-    if count != len(list((R/'facebook-zdjecia-galeria-sztuki-ewa-milek').glob('*.jpg'))) + len(library['photos']) + len(shop['items']):
+    shop_gallery_count=sum(item.get('in_artwork_gallery', False) for item in shop['items'])
+    if count != len(list((R/'facebook-zdjecia-galeria-sztuki-ewa-milek').glob('*.jpg'))) + len(library['photos']) + shop_gallery_count:
         E.append(f'tworczosc.html: niepełna galeria ({count} zdjęć)')
     for photo in library['photos']:
         original=R/photo['proposed_path']
@@ -118,8 +120,8 @@ for photo in library['photos']:
 shop=json.loads((R/'data/sklep-akwarele.json').read_text(encoding='utf-8'))
 shop_html=(R/'sklep.html').read_text(encoding='utf-8')
 gallery_html=(R/'tworczosc.html').read_text(encoding='utf-8')
-if len(shop['items']) != 13 or shop.get('representative_photo_id') != 'image_id_240':
-    E.append('Sklep: wymagane 13 prac i reprezentant image_id_240')
+if Counter(item['category'] for item in shop['items']) != {'Portrety': 13, 'Natura': 29} or shop.get('representative_photo_id') != 'image_id_240':
+    E.append('Sklep: wymagane 13 portretów, 29 prac Natura i reprezentant image_id_240')
 shop_titles={item['photo_id']:item['title'] for item in shop['items']}
 if shop_titles.get('image_id_251') != 'Dzieciątko' or shop_titles.get('image_id_252') != 'Panienka':
     E.append('Sklep: nieprawidłowe tytuły prac image_id_251 lub image_id_252')
@@ -131,12 +133,14 @@ for item in shop['items']:
         E.append('Sklep: brak oryginału lub zmienione bajty '+item['photo_id'])
     if registry.get(item['path']) != item['photo_id']:
         E.append('Sklep: niezgodne stałe ID '+item['photo_id'])
-    if f'href="{item["path"]}"' not in gallery_html or f'href="{item["path"]}"' not in shop_html:
+    if item.get('in_artwork_gallery', False) and f'href="{item["path"]}"' not in gallery_html:
         E.append('Sklep: brak pracy na jednej z wymaganych stron '+item['photo_id'])
-    if item['price_pln'] is not None and str(item['price_pln']) in gallery_html:
+    if f'data-category="{item["category"]}" href="{item["path"]}"' not in shop_html:
+        E.append('Sklep: brak karty lub niezgodna grupa '+item['photo_id'])
+    if item['price_pln'] is not None and re.search(rf'\b{item["price_pln"]}\s*zł\b', gallery_html):
         E.append('Twórczość nie może pokazywać ceny pracy '+item['photo_id'])
-if shop_html.count('class="shop-card"') != 13:
-    E.append('sklep.html: wymagane 13 kart prac')
+if shop_html.count('class="shop-card"') != len(shop['items']):
+    E.append('sklep.html: liczba kart nie odpowiada katalogowi')
 if shop_html.count('Niedostępny') != 2:
     E.append('sklep.html: wymagane dwa statusy Niedostępny')
 if shop_html.count('data-shop-schema') != 1:

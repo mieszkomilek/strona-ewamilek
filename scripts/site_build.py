@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,re
 from datetime import date
+from html import escape
 
 R=Path(__file__).resolve().parents[1]
 c=json.loads((R/'site.config.json').read_text(encoding='utf-8'))
@@ -11,6 +12,23 @@ BRAND_TAGLINE='Sztuka, która prowadzi do wnętrza'
 
 def url(n):
     return base if n=='index.html' else base+n
+
+def shop_card(item):
+    photo_id, category, path, title, medium, size, width, height = (
+        escape(str(item[key])) for key in
+        ('photo_id', 'category', 'path', 'title', 'medium', 'size_cm', 'width', 'height')
+    )
+    available = item['availability'] == 'available'
+    price = f"{item['price_pln']} zł" if available else 'Niedostępny'
+    price_class = 'shop-card-price' if available else 'shop-card-price unavailable'
+    alt = 'akwarela Ewy Miłek' if category == 'Portrety' else 'praca Ewy Miłek'
+    return (
+        f'<article class="shop-card" id="{photo_id}" data-gallery-card>'
+        f'<a class="shop-card-media art-gallery-item" data-category="{category}" href="{path}" aria-label="Powiększ: {title}">'
+        f'<img src="{path}" width="{width}" height="{height}" alt="{title} — {alt}" loading="lazy" decoding="async"/>'
+        f'</a><div class="shop-card-body"><h2>{title}</h2><p class="shop-card-meta">{medium} · {size} cm</p>'
+        f'<p class="{price_class}">{price}</p></div></article>'
+    )
 
 def ensure_script(s,src):
     marker=f'<script src="{src}"></script>'
@@ -89,6 +107,11 @@ for p in R.glob('*.html'):
     if p.name=='sklep.html':
         s=re.sub(r'<script type="application/ld\+json" data-shop-schema>.*?</script>','',s,flags=re.S)
         shop=json.loads((R/'data/sklep-akwarele.json').read_text(encoding='utf-8'))
+        start, end = '<!-- shop:cards:start -->', '<!-- shop:cards:end -->'
+        cards = '\n'.join(shop_card(item) for item in shop['items'])
+        s, replaced = re.subn(f'{start}.*?{end}', lambda _: f'{start}\n{cards}\n{end}', s, flags=re.S)
+        if replaced != 1:
+            raise ValueError('sklep.html: oczekiwano jednego bloku kart Sklepu')
         products=[]
         for item in shop['items']:
             offer={
@@ -106,6 +129,7 @@ for p in R.glob('*.html'):
                     '@type':'Product',
                     '@id':url(p.name)+'#'+item['photo_id'],
                     'name':item['title'],
+                    'category':item['category'],
                     'description':f"{item['medium']}, {item['size_cm']} cm",
                     'image':base+item['path'],
                     'sku':item['photo_id'],

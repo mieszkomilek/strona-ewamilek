@@ -144,3 +144,37 @@ Kolejność i metadane kolekcji są zapisane w `data/sklep-akwarele.json`. Repre
 | `image_id_250` | W zamyśleniu | `assets/photos/sklep/ewa-milek-akwarela-250-w-zamysleniu.jpg` |
 | `image_id_251` | Dzieciątko (pierwsza praca) | `assets/photos/sklep/ewa-milek-akwarela-251-dzieciatko.jpg` |
 | `image_id_252` | Panienka | `assets/photos/sklep/ewa-milek-akwarela-252-dzieciatko.jpg` |
+
+## Natura w Sklepie
+
+| ID | Praca | Plik |
+|---|---|---|
+| `image_id_253` | Anturium | `assets/photos/sklep/ewa-milek-akwarela-253-anturium.jpg` |
+| `image_id_254` | Bukiet kwiatów | `assets/photos/sklep/ewa-milek-akwarela-254-bukiet-kwiatow.jpg` |
+| `image_id_255` | Cudowna wiosna | `assets/photos/sklep/ewa-milek-akwarela-255-cudowna-wiosna.jpg` |
+| `image_id_256` | Dmuchawce | `assets/photos/sklep/ewa-milek-akwarela-256-dmuchawce.jpg` |
+| `image_id_257` | Flaming | `assets/photos/sklep/ewa-milek-akwarela-257-flaming.jpg` |
+| `image_id_258` | Hortensja | `assets/photos/sklep/ewa-milek-akwarela-258-hortensja.jpg` |
+| `image_id_259` | Jesienny liść | `assets/photos/sklep/ewa-milek-akwarela-259-jesienny-lisc.jpg` |
+| `image_id_260` | Kwiat jabłoni | `assets/photos/sklep/ewa-milek-akwarela-260-kwiat-jabloni.jpg` |
+| `image_id_261` | Lilia | `assets/photos/sklep/ewa-milek-akwarela-261-lilia.jpg` |
+| `image_id_262` | Magnolia | `assets/photos/sklep/ewa-milek-akwarela-262-magnolia.jpg` |
+| `image_id_263` | Makówki | `assets/photos/sklep/ewa-milek-akwarela-263-makowki.jpg` |
+| `image_id_264` | Metaliczna róża | `assets/photos/sklep/ewa-milek-akwarela-264-metaliczna-roza.jpg` |
+| `image_id_265` | Oczko w lesie | `assets/photos/sklep/ewa-milek-akwarela-265-oczko-w-lesie.jpg` |
+| `image_id_266` | Owoce głogu | `assets/photos/sklep/ewa-milek-akwarela-266-owoce-glogu.jpg` |
+| `image_id_267` | Papuga | `assets/photos/sklep/ewa-milek-akwarela-267-papuga.jpg` |
+| `image_id_268` | Rajskie jabłuszka | `assets/photos/sklep/ewa-milek-akwarela-268-rajskie-jabluszka.jpg` |
+| `image_id_269` | Słonecznie | `assets/photos/sklep/ewa-milek-akwarela-269-slonecznie.jpg` |
+| `image_id_270` | Słoneczniki | `assets/photos/sklep/ewa-milek-akwarela-270-sloneczniki.jpg` |
+| `image_id_271` | Smak owocu | `assets/photos/sklep/ewa-milek-akwarela-271-smak-owocu.jpg` |
+| `image_id_272` | Sowa | `assets/photos/sklep/ewa-milek-akwarela-272-sowa.jpg` |
+| `image_id_273` | Sójka | `assets/photos/sklep/ewa-milek-akwarela-273-sojka.jpg` |
+| `image_id_274` | Tulipany | `assets/photos/sklep/ewa-milek-akwarela-274-tulipany.jpg` |
+| `image_id_275` | Tulipany w wazonie | `assets/photos/sklep/ewa-milek-akwarela-275-tulipany-w-wazonie.jpg` |
+| `image_id_276` | U babci na wsi | `assets/photos/sklep/ewa-milek-akwarela-276-u-babci-na-wsi.jpg` |
+| `image_id_277` | Uchwycić naturę | `assets/photos/sklep/ewa-milek-akwarela-277-uchwycic-nature.jpg` |
+| `image_id_278` | W kałamarzu | `assets/photos/sklep/ewa-milek-akwarela-278-w-kalamarzu.jpg` |
+| `image_id_279` | W lesie | `assets/photos/sklep/ewa-milek-akwarela-279-w-lesie.jpg` |
+| `image_id_280` | W szuwarach | `assets/photos/sklep/ewa-milek-akwarela-280-w-szuwarach.jpg` |
+| `image_id_281` | Wiosenne liście | `assets/photos/sklep/ewa-milek-akwarela-281-wiosenne-liscie.jpg` |
